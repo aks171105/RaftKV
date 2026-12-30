@@ -1,0 +1,28 @@
+ASLR=2 mmap_rnd_bits=32
+TSan process 1 of 2
+TSan preflight: requesting a fresh randomized layout
+==================
+WARNING: ThreadSanitizer: data race (pid=19)
+  Write of size 4 at 0x0000004050a4 by main thread:
+    #0 main /tmp/race.cpp:5 (race+0x4013ce) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+
+  Previous write of size 4 at 0x0000004050a4 by thread T1:
+    #0 operator() /tmp/race.cpp:4 (race+0x401377) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #1 __invoke_impl<void, main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:61 (race+0x401981) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #2 __invoke<main()::<lambda()> > /usr/include/c++/13/bits/invoke.h:96 (race+0x401916) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #3 _M_invoke<0> /usr/include/c++/13/bits/std_thread.h:292 (race+0x401878) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #4 operator() /usr/include/c++/13/bits/std_thread.h:299 (race+0x40181e) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #5 _M_run /usr/include/c++/13/bits/std_thread.h:244 (race+0x4017d4) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Location is global 'shared_value' of size 4 at 0x0000004050a4 (race+0x4050a4)
+
+  Thread T1 (tid=21, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 main /tmp/race.cpp:4 (race+0x4013c4) (BuildId: 095583d353f91b08a59802937b01989998bef5b4)
+
+SUMMARY: ThreadSanitizer: data race /tmp/race.cpp:5 in main
+==================
+ThreadSanitizer: reported 1 warnings
+Exit code: 66

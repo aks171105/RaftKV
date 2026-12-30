@@ -21,15 +21,15 @@ Local implementation and measurements completed on the host date 2026-12-30. The
 | Area | Status | Observation |
 |---|---|---|
 | Release build and protobuf services | INTEGRATION TESTED | Multistage Ubuntu Docker build succeeded. [Default cluster](docs/evidence/smoke-default.txt) accepted the documented CLI sequence. |
-| CTest | UNIT TESTED | [21/21](docs/evidence/recheck-release.txt) passed including API stub, input, config, cache, state, WAL and consensus rules. |
-| Formatting and scripts | IMPLEMENTED | [clang-format check](docs/evidence/recheck-format.txt) passed. Python compileall passed. Destructive cleanup was not invoked. |
-| Three voters | FAULT TESTED | [Live run](docs/evidence/recheck-fault.txt) passed election, direct follower refusal, ordered writes, reads, delete, restarts, SIGKILL and minority isolation. |
-| Five voters | INTEGRATION TESTED | [Smoke run](docs/evidence/recheck-five.txt) elected node 1, completed PUT/GET/DELETE and converged through index 12. No five-voter chaos or benchmark claim. |
+| CTest | UNIT TESTED | [21/21](docs/evidence/startup-release.txt) passed including API stub, input, config, cache, state, WAL and consensus rules. |
+| Formatting and scripts | IMPLEMENTED | [clang-format check](docs/evidence/startup-format.txt) passed. Python compileall passed. Destructive cleanup was not invoked. |
+| Three voters | FAULT TESTED | [Live run](docs/evidence/startup-fault.txt) passed election, direct follower refusal, ordered writes, reads, delete, restarts, SIGKILL and minority isolation. |
+| Five voters | INTEGRATION TESTED | [Smoke run](docs/evidence/startup-five.txt) elected node 3, completed PUT/GET/DELETE and converged through index 16. No five-voter chaos or benchmark claim. |
 | Safety | FAULT TESTED | Distinct votes, stale terms, freshness, current-term commit and backtracking tested. A minority could neither acknowledge a write nor serve a committed GET. After reconnect its local suffix was replaced. |
 | Storage | FAULT TESTED | Short tail recovery, CRC rejection, invalid metadata and a kill between proposal and commit passed. [Post-load reboot](docs/evidence/reboot.txt) killed all servers at committed index 35454, re-elected and read both known values. |
 | LRU | UNIT TESTED | Recency, update, capacity, contention, deletion, eviction and miss refill passed. Live counters also observed in measurements. |
-| AddressSanitizer | UNIT TESTED | [21/21](docs/evidence/recheck-asan.txt) passed in Debug. |
-| ThreadSanitizer | UNIT TESTED | [21/21](docs/evidence/tsan-complete.txt) and [30 additional full iterations](docs/evidence/tsan-repeat.txt) passed with zero warnings. No suppressions or test exclusions. |
+| AddressSanitizer | UNIT TESTED | [21/21](docs/evidence/startup-asan.txt) passed in Debug. |
+| ThreadSanitizer | UNIT TESTED | [100 fresh processes](docs/evidence/startup-sweep.txt) passed all 21 tests each with no warnings. [CTest](docs/evidence/startup-tsan-ctest.txt) also passed 21/21. |
 | Three-voter load | BENCHMARKED | 28,738 successful operations, no observed errors. Median mixed throughput 126.86 ops/s. [Details](docs/benchmark-results.md). |
 | Leader loss | BENCHMARKED | 10/10 successful. Min 609, median 875, mean 845, p95 and max 1109 ms including orchestration. |
 | GitHub Actions | FAULT TESTED | [Run 52776303662](https://github.com/aks171105/RaftKV/actions/runs/52776303662) passed on public revision ebcc018. Verified Docker build, formatting, 21/21 unit tests, live integration, fault suite and report upload. Sanitizer and five-node results are local. |
@@ -63,6 +63,15 @@ The [waiter fix](scripts/abseil-waiter.patch) publishes the initial zero with a 
 
 The [revised workflow](docs/testing.md) instruments Ubuntu Abseil 20220623.1-3.1ubuntu3.2 and gRPC 1.51.1-4.1build5. The runner checks dynamic loader paths and TSan symbols for grpc++, grpc, gpr, Abseil synchronization and graph cycles. The comparison uses the same RaftKV unit binary. No test was excluded, no warning suppressed and no Raft algorithm changed. The results support missing synchronization visibility as the source of the original six warnings. They cannot establish the absence of races in other workloads.
 
-### Limits of the verification
+## ThreadSanitizer startup verification
 
-GCC TSan sometimes fails before GoogleTest on this Docker VM. The launcher logs and retries only a single-line shadow-memory mapping error. A crash fails the invocation. In a [separate fresh-process probe](docs/evidence/tsan-processes.txt), four processes passed and the fifth terminated before the test banner. Other [startup failures](docs/evidence/tsan-startup.txt) were also recorded. The cause of those pre-test segmentation faults remains unverified. The final 30-iteration process started on its first attempt. No host security settings were changed. Sanitizers covered the unit executable. Distributed tests ran separately in Release. Performance numbers are retained from their original revision and predate this dependency change.
+The earlier [startup failures](docs/evidence/tsan-startup.txt) were reproduced on the Docker Desktop WSL2 x86-64 VM with GCC 13.3, libtsan2 14.2.0-4ubuntu2~24.04.2 and glibc 2.39. ASLR remained enabled with randomize_va_space=2 and mmap_rnd_bits=32. The [baseline](docs/evidence/startup-before.txt) ran the previous binary directly 30 times. There were 17 passes, 12 unexpected mapping failures and one pre-test segmentation fault. The invalid addresses fall below GCC's high application range. The exact origin of the signal was not established independently.
+
+The [new preflight](src/tsan_layout.cpp) checks the loader layout before TSan initialization and requests a fresh randomized layout only when needed. The script no longer parses or retries failures. See the [build and reproduction instructions](docs/testing.md).
+
+- The [100-process sweep](docs/evidence/startup-sweep.txt) completed 2,100 test executions including API.Stub in every process. Zero mapping failures, crashes, test failures or sanitizer reports. The log retains the startup and result lines for each run.
+- 35 processes accepted the first layout. The other 65 requested a total of 149 new layouts before initialization, with at most eight per process. The limit is 64. This is evidence for the tested environment, not a universal guarantee.
+- A separate [negative control](docs/evidence/startup-race-control.txt) linked the same bootstrap and GCC runtime with a deliberately racy two-thread program. TSan reported the race and returned 66. The launcher stopped before the second requested process.
+- The earlier clean [full suite](docs/evidence/tsan-complete.txt) and [30 iterations](docs/evidence/tsan-repeat.txt) remain historical evidence. Repetition inside one process does not exercise startup independently.
+
+Sanitizers covered the unit executable. Distributed tests ran separately in Release. Performance numbers are retained from their original revision and predate the dependency and startup changes.

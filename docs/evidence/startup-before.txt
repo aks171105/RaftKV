@@ -1,0 +1,33 @@
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  baseline-unit
+2
+32
+Baseline 1 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x71c244e72000-0x71c245300000
+Baseline 2 exit=0 [  PASSED  ] 21 tests.
+Baseline 3 exit=0 [  PASSED  ] 21 tests.
+Baseline 4 exit=0 [  PASSED  ] 21 tests.
+Baseline 5 exit=0 [  PASSED  ] 21 tests.
+Baseline 6 exit=0 [  PASSED  ] 21 tests.
+Baseline 7 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x7383e6072000-0x7383e6500000
+Baseline 8 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x75ab13872000-0x75ab13d00000
+Baseline 9 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x7952d7a72000-0x7952d7f00000
+Baseline 10 exit=0 [  PASSED  ] 21 tests.
+Baseline 11 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x78cc01472000-0x78cc01900000
+Baseline 12 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x79fc2cc72000-0x79fc2d100000
+Baseline 13 exit=0 [  PASSED  ] 21 tests.
+Baseline 14 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x70a072e72000-0x70a073300000
+Baseline 15 exit=0 [  PASSED  ] 21 tests.
+Baseline 16 exit=0 [  PASSED  ] 21 tests.
+Baseline 17 exit=0 [  PASSED  ] 21 tests.
+Baseline 18 exit=0 [  PASSED  ] 21 tests.
+Baseline 19 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x71a559472000-0x71a559900000
+Baseline 20 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x79d4d8872000-0x79d4d8d00000
+Baseline 21 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x77b8b8e72000-0x77b8b9300000
+Baseline 22 exit=139 Segmentation fault (core dumped)
+Baseline 23 exit=0 [  PASSED  ] 21 tests.
+Baseline 24 exit=0 [  PASSED  ] 21 tests.
+Baseline 25 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x771f00e72000-0x771f01300000
+Baseline 26 exit=66 FATAL: ThreadSanitizer: unexpected memory mapping 0x7378e9272000-0x7378e9700000
+Baseline 27 exit=0 [  PASSED  ] 21 tests.
+Baseline 28 exit=0 [  PASSED  ] 21 tests.
+Baseline 29 exit=0 [  PASSED  ] 21 tests.
+Baseline 30 exit=0 [  PASSED  ] 21 tests.

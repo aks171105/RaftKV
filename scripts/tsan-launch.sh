@@ -1,23 +1,14 @@
 #!/bin/sh
-# Only retry GCC's explicit shadow reservation failure before GoogleTest starts.
-# A crash, a sanitizer report or any failed assertion stops this invocation.
+# Every invocation starts a new process. Never retry a sanitizer/test result.
 set -eu
-out=$(mktemp)
-trap 'rm -f "$out"' EXIT
-attempt=0
-while [ "$attempt" -lt 40 ]; do
-    attempt=$((attempt + 1))
-    echo "TSan launch $attempt"
-    if "$@" >"$out" 2>&1; then
-        cat "$out"
-        exit 0
-    else
-        status=$?
-    fi
-    cat "$out"
-    if [ "$(wc -l < "$out")" -ne 1 ] ||
-       ! grep -q '^FATAL: ThreadSanitizer: unexpected memory mapping ' "$out"; then
-        exit "$status"
-    fi
+runs=${TSAN_RUNS:-1}
+case "$runs" in
+    ''|*[!0-9]*|0*) echo "TSAN_RUNS must be a positive integer" >&2; exit 2 ;;
+esac
+printf 'ASLR=%s mmap_rnd_bits=%s\n' "$(cat /proc/sys/kernel/randomize_va_space)" "$(cat /proc/sys/vm/mmap_rnd_bits)"
+i=1
+while [ "$i" -le "$runs" ]; do
+    echo "TSan process $i of $runs"
+    "$@"
+    i=$((i+1))
 done
-exit 1

@@ -22,7 +22,17 @@ docker run --rm raftkv-test sh -c 'clang-format --dry-run --Werror src/* tests/*
 
 The Release and ASan builds use packaged gRPC and a rebuilt Abseil synchronization library. All three builds use the same [waiter patch](../scripts/abseil-waiter.patch). Compiling just RaftKV with -DSAN=thread leaves the shared libraries that implement synchronization outside the detector. The TSan command runs [tsan.sh](../scripts/tsan.sh) inside the Ubuntu dev image. It verifies binary versions and obtains matching Abseil and gRPC sources from signed Ubuntu repositories. It applies the waiter patch and builds shared libraries with GCC and -fsanitize=thread, then runs the original GoogleTest binary with those libraries on its search path. Code generators, protobuf and unrelated system libraries remain packaged. The first build takes several minutes. Ninja caches work in the project-specific Docker volume. Use a fresh volume name when changing the base image or source pins.
 
-[tsan-check.sh](../scripts/tsan-check.sh) checks the loader paths and instrumentation symbols before running all tests including API.Stub. It prints the executable digest so the packaged and instrumented runs can be compared. Repeat all 21 tests in one process by adding -e GTEST_REPEAT=30 after docker run. The wrapper retries only a single-line GCC shadow-memory mapping startup error. All other failures stop the command, including warnings, assertion failures and segmentation faults. No host ASLR settings are changed. To repeat the check on the already built binary, replace tsan.sh with tsan-check.sh in the Docker run command.
+[tsan-check.sh](../scripts/tsan-check.sh) checks the loader paths and instrumentation symbols before running all tests including API.Stub. The launcher stops at the first failed test process. Repeat all tests in one process with -e GTEST_REPEAT=30. To exercise startup itself, use fresh processes after the TSan build.
+
+~~~powershell
+docker run --rm -e TSAN_RUNS=100 -v raftkv-tsan-build:/ts -v "${PWD}:/work:ro" -w /ts raftkv-dev sh /work/scripts/tsan-check.sh
+~~~
+
+On this x86-64 Linux/glibc image the GCC TSan runtime expects shared objects in the high application range specified in [Mapping48AddressSpace](https://github.com/gcc-mirror/gcc/blob/releases/gcc-14.2.0/libsanitizer/tsan/tsan_platform.h#L66-L83). ASLR can put libraries below that range. The previous shell retry could only recognize an error after the process failed.
+
+[tsan_layout.cpp](../src/tsan_layout.cpp) is a small ELF preinitializer linked before GCC's libtsan_preinit.o. It checks the dynamic loader's link map before TSan reserves shadow memory. If the addresses are incompatible it logs the decision and uses execve on /proc/self/exe with the original arguments and a new randomized layout. The environment carries a bounded attempt count. More than 64 re-execs or an unavailable loader map fails with exit 78. The high range check reserves 256 MiB below the lowest shared object for loader and early runtime allocations. This margin is a conservative choice. Review the mapping constants if upgrading the runtime.
+
+Only the bootstrap object is built before sanitizer instrumentation is enabled. The project, test code and generated bindings keep -fsanitize=thread. Release and ASan use their existing link paths. ASLR, the original non-PIE executable setting, Docker privileges and warning behavior are unchanged. No test or sanitizer failure is retried.
 
 TSan here covers the unit executable and its real channel creation and teardown. Network fault tests run separately against Release containers.
 
