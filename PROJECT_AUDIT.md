@@ -32,7 +32,9 @@ Local implementation and measurements completed on the host date 2026-12-30. The
 | ThreadSanitizer | UNIT TESTED | [21/21](docs/evidence/tsan-complete.txt) and [30 additional full iterations](docs/evidence/tsan-repeat.txt) passed with zero warnings. No suppressions or test exclusions. |
 | Three-voter load | BENCHMARKED | 28,738 successful operations, no observed errors. Median mixed throughput 126.86 ops/s. [Details](docs/benchmark-results.md). |
 | Leader loss | BENCHMARKED | 10/10 successful. Min 609, median 875, mean 845, p95 and max 1109 ms including orchestration. |
-| GitHub Actions | NOT STARTED | Public repository approved. Hosted verification pending the first push. |
+| GitHub Actions | FAULT TESTED | [Run 52776303662](https://github.com/aks171105/RaftKV/actions/runs/52776303662) passed on public revision ebcc018. Verified Docker build, formatting, 21/21 unit tests, live integration, fault suite and report upload. Sanitizer and five-node results are local. |
+
+GitHub reported a Node.js 20 deprecation notice for the pinned checkout and artifact actions. The runner executed them under Node.js 24 successfully. This is separate from the C++ sanitizer reports.
 
 ## Boundaries and follow-up
 
