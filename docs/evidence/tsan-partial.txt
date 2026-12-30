@@ -1,0 +1,177 @@
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  /ts/raft/unit
+	libgrpc++.so.1.51 => /lib/x86_64-linux-gnu/libgrpc++.so.1.51 (0x00007b8ade2d5000)
+	libgrpc.so.29 => /lib/x86_64-linux-gnu/libgrpc.so.29 (0x00007b8addd63000)
+	libabsl_synchronization.so.20220623 => /ts/prefix/lib/libabsl_synchronization.so.20220623 (0x00007b8add4ca000)
+	libabsl_graphcycles_internal.so.20220623 => /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623 (0x00007b8add4ba000)
+TSan launch 1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+==================
+WARNING: ThreadSanitizer: data race (pid=18)
+  Atomic write of size 4 at 0x7e7441552340 by main thread (mutexes: write M0):
+    #0 std::__atomic_base<int>::fetch_add(int, std::memory_order) /usr/include/c++/13/bits/atomic_base.h:635 (libabsl_synchronization.so.20220623+0xd330) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #1 absl::debian3::synchronization_internal::Waiter::Post() /ts/abseil-20220623.1/absl/synchronization/internal/waiter.cc:108 (libabsl_synchronization.so.20220623+0xd330)
+    #2 AbslInternalPerThreadSemPost_debian3 /ts/abseil-20220623.1/absl/synchronization/internal/per_thread_sem.cc:69 (libabsl_synchronization.so.20220623+0xc9a4) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #3 absl::debian3::synchronization_internal::PerThreadSem::Post(absl::debian3::base_internal::ThreadIdentity*) /ts/abseil-20220623.1/absl/synchronization/internal/per_thread_sem.h:102 (libabsl_synchronization.so.20220623+0x1b070) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #4 absl::debian3::Mutex::IncrementSynchSem(absl::debian3::Mutex*, absl::debian3::base_internal::PerThreadSynch*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:566 (libabsl_synchronization.so.20220623+0xf280) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #5 absl::debian3::Mutex::Wakeup(absl::debian3::base_internal::PerThreadSynch*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1156 (libabsl_synchronization.so.20220623+0x10d13) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #6 absl::debian3::Mutex::UnlockSlow(absl::debian3::SynchWaitParams*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2343 (libabsl_synchronization.so.20220623+0x176e1) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #7 absl::debian3::Mutex::Unlock() /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1712 (libabsl_synchronization.so.20220623+0x1400c) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #8 grpc_init <null> (libgrpc.so.29+0x3b2d17) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #9 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+  Previous write of size 8 at 0x7e7441552340 by thread T1:
+    #0 mmap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:7479 (libtsan.so.2+0x7dd88) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 DoAllocWithArena /ts/abseil-20220623.1/absl/base/internal/low_level_alloc.cc:562 (libabsl_malloc_internal.so.20220623+0x5972) (BuildId: 465744479f96dd8fda95f787bc5cc4fb45578f5e)
+    #2 absl::debian3::base_internal::LowLevelAlloc::Alloc(unsigned long) /ts/abseil-20220623.1/absl/base/internal/low_level_alloc.cc:606 (libabsl_malloc_internal.so.20220623+0x6a37) (BuildId: 465744479f96dd8fda95f787bc5cc4fb45578f5e)
+    #3 NewThreadIdentity /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.cc:116 (libabsl_synchronization.so.20220623+0xbdc2) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #4 absl::debian3::synchronization_internal::CreateThreadIdentity() /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.cc:133 (libabsl_synchronization.so.20220623+0xbe64) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #5 absl::debian3::synchronization_internal::GetOrCreateCurrentThreadIdentity() /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.h:47 (libabsl_synchronization.so.20220623+0xce16) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #6 Synch_GetPerThread /ts/abseil-20220623.1/absl/synchronization/mutex.cc:538 (libabsl_synchronization.so.20220623+0xf0e4) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #7 Synch_GetPerThreadAnnotated /ts/abseil-20220623.1/absl/synchronization/mutex.cc:546 (libabsl_synchronization.so.20220623+0xf14d) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #8 absl::debian3::CondVar::WaitCommon(absl::debian3::Mutex*, absl::debian3::synchronization_internal::KernelTimeout) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2568 (libabsl_synchronization.so.20220623+0x18fea) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #9 absl::debian3::CondVar::Wait(absl::debian3::Mutex*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2629 (libabsl_synchronization.so.20220623+0x1940f) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #10 gpr_cv_wait <null> (libgpr.so.29+0x83fd) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+
+  Mutex M0 (0x7204000002a0) created at:
+    #0 __tsan_mutex_pre_lock ../../../../src/libsanitizer/tsan/tsan_interface_ann.cpp:364 (libtsan.so.2+0x8db48) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 absl::debian3::Mutex::Lock() /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1471 (libabsl_synchronization.so.20220623+0x127ce) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #2 grpc_init <null> (libgrpc.so.29+0x3b2ccc) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #3 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+  Thread T1 'default-executo' (tid=20, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/atomic_base.h:635 in std::__atomic_base<int>::fetch_add(int, std::memory_order)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=18)
+  Atomic write of size 4 at 0x7e7441552740 by main thread (mutexes: write M0):
+    #0 std::__atomic_base<int>::fetch_add(int, std::memory_order) /usr/include/c++/13/bits/atomic_base.h:635 (libabsl_synchronization.so.20220623+0xd330) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #1 absl::debian3::synchronization_internal::Waiter::Post() /ts/abseil-20220623.1/absl/synchronization/internal/waiter.cc:108 (libabsl_synchronization.so.20220623+0xd330)
+    #2 AbslInternalPerThreadSemPost_debian3 /ts/abseil-20220623.1/absl/synchronization/internal/per_thread_sem.cc:69 (libabsl_synchronization.so.20220623+0xc9a4) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #3 absl::debian3::synchronization_internal::PerThreadSem::Post(absl::debian3::base_internal::ThreadIdentity*) /ts/abseil-20220623.1/absl/synchronization/internal/per_thread_sem.h:102 (libabsl_synchronization.so.20220623+0x1b070) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #4 absl::debian3::Mutex::IncrementSynchSem(absl::debian3::Mutex*, absl::debian3::base_internal::PerThreadSynch*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:566 (libabsl_synchronization.so.20220623+0xf280) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #5 absl::debian3::Mutex::Wakeup(absl::debian3::base_internal::PerThreadSynch*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1156 (libabsl_synchronization.so.20220623+0x10d13) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #6 absl::debian3::Mutex::UnlockSlow(absl::debian3::SynchWaitParams*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2343 (libabsl_synchronization.so.20220623+0x176e1) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #7 absl::debian3::Mutex::Unlock() /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1712 (libabsl_synchronization.so.20220623+0x1400c) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #8 grpc_event_engine::experimental::ThreadPool::StartThread(std::shared_ptr<grpc_event_engine::experimental::ThreadPool::State>, grpc_event_engine::experimental::ThreadPool::StartThreadReason) <null> (libgrpc.so.29+0x2f3d8c) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #9 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+  Previous write of size 8 at 0x7e7441552740 by thread T1:
+    #0 mmap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:7479 (libtsan.so.2+0x7dd88) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 DoAllocWithArena /ts/abseil-20220623.1/absl/base/internal/low_level_alloc.cc:562 (libabsl_malloc_internal.so.20220623+0x5972) (BuildId: 465744479f96dd8fda95f787bc5cc4fb45578f5e)
+    #2 absl::debian3::base_internal::LowLevelAlloc::Alloc(unsigned long) /ts/abseil-20220623.1/absl/base/internal/low_level_alloc.cc:606 (libabsl_malloc_internal.so.20220623+0x6a37) (BuildId: 465744479f96dd8fda95f787bc5cc4fb45578f5e)
+    #3 NewThreadIdentity /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.cc:116 (libabsl_synchronization.so.20220623+0xbdc2) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #4 absl::debian3::synchronization_internal::CreateThreadIdentity() /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.cc:133 (libabsl_synchronization.so.20220623+0xbe64) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #5 absl::debian3::synchronization_internal::GetOrCreateCurrentThreadIdentity() /ts/abseil-20220623.1/absl/synchronization/internal/create_thread_identity.h:47 (libabsl_synchronization.so.20220623+0xce16) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #6 Synch_GetPerThread /ts/abseil-20220623.1/absl/synchronization/mutex.cc:538 (libabsl_synchronization.so.20220623+0xf0e4) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #7 Synch_GetPerThreadAnnotated /ts/abseil-20220623.1/absl/synchronization/mutex.cc:546 (libabsl_synchronization.so.20220623+0xf14d) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #8 absl::debian3::CondVar::WaitCommon(absl::debian3::Mutex*, absl::debian3::synchronization_internal::KernelTimeout) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2568 (libabsl_synchronization.so.20220623+0x18fea) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #9 absl::debian3::CondVar::Wait(absl::debian3::Mutex*) /ts/abseil-20220623.1/absl/synchronization/mutex.cc:2629 (libabsl_synchronization.so.20220623+0x1940f) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #10 gpr_cv_wait <null> (libgpr.so.29+0x83fd) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+
+  Mutex M0 (0x7e74440ec780) created at:
+    #0 __tsan_mutex_pre_lock ../../../../src/libsanitizer/tsan/tsan_interface_ann.cpp:364 (libtsan.so.2+0x8db48) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 absl::debian3::Mutex::Lock() /ts/abseil-20220623.1/absl/synchronization/mutex.cc:1471 (libabsl_synchronization.so.20220623+0x127ce) (BuildId: b70868095a8df60314c7619c89d29d1c61c71eab)
+    #2 grpc_event_engine::experimental::GetDefaultEventEngine() <null> (libgrpc.so.29+0x2dc0f5) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #3 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+  Thread T1 'default-executo' (tid=20, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: 426cf5ec5c5ab786f833b6885fd83a23095b3c1d)
+
+SUMMARY: ThreadSanitizer: data race /usr/include/c++/13/bits/atomic_base.h:635 in std::__atomic_base<int>::fetch_add(int, std::memory_order)
+==================
+[       OK ] API.Stub (352 ms)
+[----------] 1 test from API (352 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (253 ms)
+[----------] 3 tests from Cache (254 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (1 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (75 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (51 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (31 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (41 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (35 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (31 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (43 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (30 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (58 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (53 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (61 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (65 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (44 ms)
+[----------] 13 tests from Disk (625 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (1 ms)
+[----------] 1 test from Config (1 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (1237 ms total)
+[  PASSED  ] 21 tests.
+ThreadSanitizer: reported 2 warnings

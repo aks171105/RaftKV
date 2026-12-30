@@ -6,7 +6,7 @@ A C++17 replicated key-value store for studying what happens to a write when a m
 
 ## Start in PowerShell
 
-Use Docker Desktop with Linux containers, Git and Python 3.12. Run from the repository root. Docker builds GCC, Ninja, generated protobuf bindings, tests and executables using the packages listed in [the build inventory](docs/packages.tsv). The Ubuntu image digest is pinned in Dockerfile. Ubuntu package updates can change future builds.
+Use Docker Desktop with Linux containers, Git and Python 3.12. Run from the repository root. Docker builds GCC, Ninja, generated protobuf bindings, tests and executables using the packages listed in [the build inventory](docs/packages.tsv). The Ubuntu image digest is pinned in Dockerfile. The build applies a [waiter synchronization fix](scripts/abseil-waiter.patch) to Abseil 20220623.1-3.1ubuntu3.2. See [the sanitizer procedure](docs/testing.md) and [audit](PROJECT_AUDIT.md) for the matching gRPC build. Ubuntu package updates can change future builds.
 
 ~~~powershell
 docker info

@@ -1,0 +1,110 @@
+-- Configuring done (0.4s)
+-- Generating done (0.3s)
+-- Build files have been written to: /ts/abuild
+ninja: no work to do.
+-- Found RE2 via pkg-config.
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /ts/gbuild
+ninja: no work to do.
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /ts/raft
+ninja: no work to do.
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (104 ms)
+[----------] 1 test from API (104 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (99 ms)
+[----------] 3 tests from Cache (100 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (2 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (28 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (34 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (24 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (25 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (21 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (33 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (33 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (24 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (40 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (36 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (50 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (37 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (34 ms)
+[----------] 13 tests from Disk (426 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (1 ms)
+[----------] 1 test from Config (1 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (637 ms total)
+[  PASSED  ] 21 tests.

@@ -1,0 +1,405 @@
+Run 1
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (45 ms)
+[----------] 1 test from API (46 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (70 ms)
+[----------] 3 tests from Cache (70 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (28 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (16 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (30 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (35 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (23 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (34 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (31 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (35 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (25 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (341 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (460 ms total)
+[  PASSED  ] 21 tests.
+Run 2
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (53 ms)
+[----------] 1 test from API (53 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (93 ms)
+[----------] 3 tests from Cache (93 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (13 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (17 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (17 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (21 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (27 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (18 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (38 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (36 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (40 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (30 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (29 ms)
+[----------] 13 tests from Disk (330 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (2 ms)
+[----------] 1 test from Input (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (481 ms total)
+[  PASSED  ] 21 tests.
+Run 3
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+FATAL: ThreadSanitizer: unexpected memory mapping 0x766d43472000-0x766d43900000
+TSan launch 2
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (50 ms)
+[----------] 1 test from API (50 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (72 ms)
+[----------] 3 tests from Cache (73 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (18 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (21 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (18 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (21 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (30 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (27 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (29 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (29 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (33 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (31 ms)
+[----------] 13 tests from Disk (324 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (1 ms)
+[----------] 1 test from Config (1 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (2 ms)
+[----------] 1 test from Input (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (452 ms total)
+[  PASSED  ] 21 tests.
+Run 4
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+FATAL: ThreadSanitizer: unexpected memory mapping 0x779123672000-0x779123b00000
+TSan launch 2
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (42 ms)
+[----------] 1 test from API (42 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (62 ms)
+[----------] 3 tests from Cache (62 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (24 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (27 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (26 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (24 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (26 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (17 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (31 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (28 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (43 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (43 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (37 ms)
+[----------] 13 tests from Disk (369 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (476 ms total)
+[  PASSED  ] 21 tests.
+Run 5
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Segmentation fault (core dumped)

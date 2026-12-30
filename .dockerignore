@@ -3,7 +3,8 @@ build*
 benchmarks/raw
 docs
 *.log
-scripts
+scripts/*
+!scripts/abseil-waiter.patch
 .github
 *.md
 *.yaml

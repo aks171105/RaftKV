@@ -1,0 +1,13 @@
+stable {'id': 2, 'role': 'LEADER', 'term': 34, 'leader': 2, 'last': 35501, 'commit': 35501, 'applied': 35501, 'digest': 423013371, 'hits': 13830, 'misses': 6007, 'evictions': 14004, 'storage': 'OK'}
+PASS integration, follower refusal, ordered operations, restart
+PASS crash 1 2 2
+PASS crash 2 2 1
+isolated {'id': 1, 'role': 'LEADER', 'term': 35, 'leader': 1, 'last': 35522, 'commit': 35520, 'applied': 35520, 'digest': 1026516178, 'hits': 13840, 'misses': 6008, 'evictions': 14004, 'storage': 'OK'} majority {'id': 3, 'role': 'LEADER', 'term': 36, 'leader': 3, 'last': 35521, 'commit': 35521, 'applied': 35521, 'digest': 2224394700, 'hits': 13840, 'misses': 6008, 'evictions': 14004, 'storage': 'OK'}
+PASS isolation, read refusal, suffix reconciliation
+PASS quorum loss and restart with pending suffix
+recovered {'id': 1, 'role': 'LEADER', 'term': 38, 'leader': 1, 'last': 35528, 'commit': 35528, 'applied': 35528, 'digest': 1699759711, 'hits': 13843, 'misses': 6008, 'evictions': 14004, 'storage': 'OK'}
+PASS full crash
+seed 3721
+PASS crash 2 1 1
+PASS crash 1 1 2
+PASS crash 2 2 1

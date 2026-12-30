@@ -1,0 +1,20 @@
+publish3
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Segmentation fault (core dumped)
+cas-final
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+FATAL: ThreadSanitizer: unexpected memory mapping 0x797d1ac72000-0x797d1b100000
+TSan launch 2
+FATAL: ThreadSanitizer: unexpected memory mapping 0x7678c6c72000-0x7678c7100000
+TSan launch 3
+Segmentation fault (core dumped)

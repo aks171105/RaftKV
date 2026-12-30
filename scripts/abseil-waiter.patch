@@ -1,0 +1,19 @@
+--- a/absl/synchronization/internal/waiter.cc
++++ b/absl/synchronization/internal/waiter.cc
+@@ -70,3 +70,5 @@
+ Waiter::Waiter() {
+-  futex_.store(0, std::memory_order_relaxed);
++  // Publish initialization to a different thread issuing the first Post.
++  // All changes after initialization are read-modify-write operations.
++  futex_.store(0, std::memory_order_release);
+ }
+@@ -107,3 +109,8 @@
+ void Waiter::Post() {
+-  if (futex_.fetch_add(1, std::memory_order_release) == 0) {
++  int32_t count = futex_.load(std::memory_order_acquire);
++  while (!futex_.compare_exchange_weak(count, count + 1,
++                                       std::memory_order_acq_rel,
++                                       std::memory_order_acquire)) {
++  }
++  if (count == 0) {
+     // We incremented from 0, need to wake a potential waiter.

@@ -1,0 +1,2710 @@
+d56fbb417f6d35d1ad25b394db4c65d656d784b0142fac1f771bb3897943e372  raft/unit
+TSan instrumentation verified in /ts/gbuild/libgrpc++.so.1.51
+TSan instrumentation verified in /ts/gbuild/libgrpc.so.29
+TSan instrumentation verified in /ts/gbuild/libgpr.so.29
+TSan instrumentation verified in /ts/prefix/lib/libabsl_synchronization.so.20220623
+TSan instrumentation verified in /ts/prefix/lib/libabsl_graphcycles_internal.so.20220623
+TSan launch 1
+Running main() from ./googletest/src/gtest_main.cc
+
+Repeating all tests (iteration 1) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (46 ms)
+[----------] 1 test from API (46 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (75 ms)
+[----------] 3 tests from Cache (76 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (18 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (16 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (20 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (18 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (28 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (26 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (30 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (31 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (28 ms)
+[----------] 13 tests from Disk (296 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (423 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 2) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (27 ms)
+[----------] 1 test from API (27 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (123 ms)
+[----------] 3 tests from Cache (124 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (17 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (24 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (24 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (19 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (26 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (26 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (15 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (26 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (28 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (43 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (28 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (30 ms)
+[----------] 13 tests from Disk (333 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (486 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 3) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (31 ms)
+[----------] 1 test from API (31 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (102 ms)
+[----------] 3 tests from Cache (103 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (14 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (19 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (16 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (28 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (21 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (32 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (30 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (48 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (40 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (34 ms)
+[----------] 13 tests from Disk (349 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (486 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 4) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (34 ms)
+[----------] 1 test from API (34 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (122 ms)
+[----------] 3 tests from Cache (122 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (18 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (28 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (32 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (29 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (26 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (37 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (33 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (18 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (27 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (26 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (29 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (25 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (21 ms)
+[----------] 13 tests from Disk (355 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (513 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 5) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (19 ms)
+[----------] 1 test from API (19 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (96 ms)
+[----------] 3 tests from Cache (96 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (15 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (16 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (18 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (13 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (24 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (20 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (33 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (34 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (41 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (28 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (22 ms)
+[----------] 13 tests from Disk (313 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (431 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 6) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (18 ms)
+[----------] 1 test from API (18 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (67 ms)
+[----------] 3 tests from Cache (67 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (14 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (19 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (15 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (18 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (12 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (15 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (28 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (26 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (45 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (41 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (53 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (39 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (35 ms)
+[----------] 13 tests from Disk (366 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (454 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 7) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (27 ms)
+[----------] 1 test from API (27 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (125 ms)
+[----------] 3 tests from Cache (126 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (15 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (29 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (29 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (30 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (19 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (22 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (27 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (23 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (39 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (41 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (49 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (44 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (32 ms)
+[----------] 13 tests from Disk (406 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (563 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 8) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (30 ms)
+[----------] 1 test from API (30 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (99 ms)
+[----------] 3 tests from Cache (100 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (15 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (24 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (19 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (26 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (28 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (34 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (45 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (30 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (40 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (33 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (369 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (502 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 9) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (28 ms)
+[----------] 1 test from API (28 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (117 ms)
+[----------] 3 tests from Cache (117 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (22 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (28 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (15 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (19 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (23 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (19 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (33 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (30 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (36 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (37 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (29 ms)
+[----------] 13 tests from Disk (336 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (484 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 10) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (20 ms)
+[----------] 1 test from API (20 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (66 ms)
+[----------] 3 tests from Cache (66 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (13 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (21 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (30 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (24 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (21 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (36 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (30 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (35 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (35 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (39 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (29 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (29 ms)
+[----------] 13 tests from Disk (367 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (458 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 11) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (25 ms)
+[----------] 1 test from API (25 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (109 ms)
+[----------] 3 tests from Cache (109 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (17 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (23 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (23 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (19 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (26 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (29 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (34 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (32 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (38 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (28 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (341 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (478 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 12) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (26 ms)
+[----------] 1 test from API (26 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (112 ms)
+[----------] 3 tests from Cache (112 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (22 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (30 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (23 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (22 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (22 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (30 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (17 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (45 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (49 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (49 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (38 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (26 ms)
+[----------] 13 tests from Disk (398 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (540 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 13) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (18 ms)
+[----------] 1 test from API (18 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (88 ms)
+[----------] 3 tests from Cache (88 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (17 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (31 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (31 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (26 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (24 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (30 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (45 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (34 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (48 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (50 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (41 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (44 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (22 ms)
+[----------] 13 tests from Disk (450 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (559 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 14) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (36 ms)
+[----------] 1 test from API (36 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (107 ms)
+[----------] 3 tests from Cache (107 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (17 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (21 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (24 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (9 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (15 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (14 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (23 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (31 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (50 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (38 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (51 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (41 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (35 ms)
+[----------] 13 tests from Disk (377 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (523 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 15) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (32 ms)
+[----------] 1 test from API (32 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (75 ms)
+[----------] 3 tests from Cache (75 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (14 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (25 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (22 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (17 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (12 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (26 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (21 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (29 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (53 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (43 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (44 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (28 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (22 ms)
+[----------] 13 tests from Disk (365 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (474 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 16) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (41 ms)
+[----------] 1 test from API (41 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (100 ms)
+[----------] 3 tests from Cache (100 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (16 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (19 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (21 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (13 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (19 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (26 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (17 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (64 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (48 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (53 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (37 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (29 ms)
+[----------] 13 tests from Disk (386 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (530 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 17) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (45 ms)
+[----------] 1 test from API (45 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (120 ms)
+[----------] 3 tests from Cache (120 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (19 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (26 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (22 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (19 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (26 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (28 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (30 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (34 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (45 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (43 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (43 ms)
+[----------] 13 tests from Disk (380 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (2 ms)
+[----------] 1 test from Input (2 ms total)
+
+[==========] 21 tests from 6 test suites ran. (549 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 18) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (29 ms)
+[----------] 1 test from API (29 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (108 ms)
+[----------] 3 tests from Cache (108 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (13 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (19 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (17 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (19 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (37 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (29 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (21 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (41 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (30 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (37 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (38 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (34 ms)
+[----------] 13 tests from Disk (362 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (503 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 19) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (33 ms)
+[----------] 1 test from API (33 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (108 ms)
+[----------] 3 tests from Cache (108 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (18 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (16 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (16 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (14 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (32 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (29 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (33 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (47 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (42 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (49 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (42 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (19 ms)
+[----------] 13 tests from Disk (377 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (521 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 20) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (29 ms)
+[----------] 1 test from API (30 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (102 ms)
+[----------] 3 tests from Cache (102 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (12 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (16 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (13 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (25 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (19 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (29 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (12 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (38 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (34 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (55 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (45 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (44 ms)
+[----------] 13 tests from Disk (365 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (501 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 21) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (36 ms)
+[----------] 1 test from API (36 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (77 ms)
+[----------] 3 tests from Cache (77 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (10 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (15 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (17 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (16 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (22 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (22 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (13 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (24 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (34 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (46 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (35 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (43 ms)
+[----------] 13 tests from Disk (320 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (436 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 22) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (31 ms)
+[----------] 1 test from API (31 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (95 ms)
+[----------] 3 tests from Cache (95 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (11 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (14 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (30 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (32 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (16 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (36 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (29 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (33 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (40 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (52 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (40 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (36 ms)
+[----------] 13 tests from Disk (398 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (2 ms)
+[----------] 1 test from Input (2 ms total)
+
+[==========] 21 tests from 6 test suites ran. (529 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 23) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (37 ms)
+[----------] 1 test from API (37 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (97 ms)
+[----------] 3 tests from Cache (98 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (16 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (20 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (29 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (9 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (20 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (31 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (36 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (52 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (39 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (54 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (30 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (32 ms)
+[----------] 13 tests from Disk (388 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (527 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 24) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (43 ms)
+[----------] 1 test from API (44 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (121 ms)
+[----------] 3 tests from Cache (121 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (16 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (25 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (26 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (24 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (16 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (22 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (27 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (30 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (35 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (30 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (21 ms)
+[----------] 13 tests from Disk (316 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (484 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 25) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (25 ms)
+[----------] 1 test from API (25 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (125 ms)
+[----------] 3 tests from Cache (125 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (22 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (21 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (20 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (19 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (22 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (26 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (32 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (29 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (53 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (45 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (44 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (30 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (393 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (545 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 26) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (25 ms)
+[----------] 1 test from API (25 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (83 ms)
+[----------] 3 tests from Cache (83 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (11 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (17 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (13 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (17 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (15 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (18 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (18 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (30 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (38 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (49 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (27 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (19 ms)
+[----------] 13 tests from Disk (292 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (402 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 27) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (16 ms)
+[----------] 1 test from API (16 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (73 ms)
+[----------] 3 tests from Cache (73 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (14 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (18 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (34 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (22 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (20 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (30 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (24 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (33 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (37 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (31 ms)
+[----------] 13 tests from Disk (330 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (422 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 28) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (21 ms)
+[----------] 1 test from API (21 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (65 ms)
+[----------] 3 tests from Cache (65 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (12 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (19 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (16 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (23 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (14 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (17 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (25 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (37 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (32 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (36 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (40 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (22 ms)
+[----------] 13 tests from Disk (324 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[==========] 21 tests from 6 test suites ran. (412 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 29) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (20 ms)
+[----------] 1 test from API (20 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (79 ms)
+[----------] 3 tests from Cache (80 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (19 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (24 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (18 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (20 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (28 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (24 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (22 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (36 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (38 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (50 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (38 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (36 ms)
+[----------] 13 tests from Disk (377 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (1 ms)
+[----------] 1 test from Input (1 ms total)
+
+[==========] 21 tests from 6 test suites ran. (480 ms total)
+[  PASSED  ] 21 tests.
+
+Repeating all tests (iteration 30) . . .
+
+[==========] Running 21 tests from 6 test suites.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (28 ms)
+[----------] 1 test from API (28 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (76 ms)
+[----------] 3 tests from Cache (76 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (20 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (17 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (23 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (25 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (18 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (25 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (30 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (26 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (39 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (34 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (43 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (33 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (364 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (471 ms total)
+[  PASSED  ] 21 tests.

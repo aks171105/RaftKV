@@ -1,0 +1,91 @@
+	libabsl_synchronization.so.20220623 => /usr/local/lib/libabsl_synchronization.so.20220623 (0x00007401e9d6b000)
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+[       OK ] API.Stub (23 ms)
+[----------] 1 test from API (23 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (75 ms)
+[----------] 3 tests from Cache (75 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (1 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (1 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (23 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (35 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (31 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (29 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (22 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (22 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (35 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (25 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (32 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (37 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (42 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (35 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (63 ms)
+[----------] 13 tests from Disk (438 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (1 ms)
+[----------] 1 test from Config (1 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (541 ms total)
+[  PASSED  ] 21 tests.

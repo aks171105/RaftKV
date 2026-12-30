@@ -13,12 +13,18 @@ ctest --test-dir /build --output-on-failure
 ~~~powershell
 docker build --target test --build-arg TYPE=Debug --build-arg SAN=address -t raftkv-asan .
 docker run --rm raftkv-asan /build/unit
-docker build --target test --build-arg TYPE=Debug --build-arg SAN=thread -t raftkv-tsan .
-docker run --rm raftkv-tsan /build/unit
+docker build --target dev -t raftkv-dev .
+docker run --rm -v raftkv-tsan-build:/ts -v "${PWD}:/work:ro" -w /ts raftkv-dev sh /work/scripts/tsan.sh
 docker run --rm raftkv-test sh -c 'clang-format --dry-run --Werror src/* tests/*'
 ~~~
 
-These checks instrument project code. System gRPC libraries remain packaged binaries. Sanitizer support depends on the Docker VM and virtual memory layout.
+### Why ThreadSanitizer has a separate build
+
+The Release and ASan builds use packaged gRPC and a rebuilt Abseil synchronization library. All three builds use the same [waiter patch](../scripts/abseil-waiter.patch). Compiling just RaftKV with -DSAN=thread leaves the shared libraries that implement synchronization outside the detector. The TSan command runs [tsan.sh](../scripts/tsan.sh) inside the Ubuntu dev image. It verifies binary versions and obtains matching Abseil and gRPC sources from signed Ubuntu repositories. It applies the waiter patch and builds shared libraries with GCC and -fsanitize=thread, then runs the original GoogleTest binary with those libraries on its search path. Code generators, protobuf and unrelated system libraries remain packaged. The first build takes several minutes. Ninja caches work in the project-specific Docker volume. Use a fresh volume name when changing the base image or source pins.
+
+[tsan-check.sh](../scripts/tsan-check.sh) checks the loader paths and instrumentation symbols before running all tests including API.Stub. It prints the executable digest so the packaged and instrumented runs can be compared. Repeat all 21 tests in one process by adding -e GTEST_REPEAT=30 after docker run. The wrapper retries only a single-line GCC shadow-memory mapping startup error. All other failures stop the command, including warnings, assertion failures and segmentation faults. No host ASLR settings are changed. To repeat the check on the already built binary, replace tsan.sh with tsan-check.sh in the Docker run command.
+
+TSan here covers the unit executable and its real channel creation and teardown. Network fault tests run separately against Release containers.
 
 ## Failure matrix
 
