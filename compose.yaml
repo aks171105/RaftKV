@@ -1,0 +1,68 @@
+name: raftkv
+x-settings: &settings
+  CLIENTS: n1:5000,n2:5000,n3:5000
+  PEERS: 172.29.30.11:6000,172.29.30.12:6000,172.29.30.13:6000
+  LOW: ${LOW:-350}
+  HIGH: ${HIGH:-650}
+  BEAT: ${BEAT:-70}
+  RPC: ${RPC:-150}
+  CACHE: ${CACHE:-128}
+  TIMEOUT: ${TIMEOUT:-1200}
+  CLUSTER: raftkv3
+x-node: &node
+  image: raftkv-local
+  pull_policy: never
+  command: raftkv_server
+  healthcheck:
+    test: ["CMD-SHELL", "raftkv_client status $$ID"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+services:
+  tools:
+    image: raftkv-local
+    build: .
+    networks: [clients]
+    environment: *settings
+    command: sleep infinity
+  n1:
+    <<: *node
+    environment:
+      <<: *settings
+      ID: 1
+    networks:
+      clients: {}
+      peers:
+        ipv4_address: 172.29.30.11
+    volumes: [data1:/data]
+  n2:
+    <<: *node
+    environment:
+      <<: *settings
+      ID: 2
+    networks:
+      clients: {}
+      peers:
+        ipv4_address: 172.29.30.12
+    volumes: [data2:/data]
+  n3:
+    <<: *node
+    environment:
+      <<: *settings
+      ID: 3
+    networks:
+      clients: {}
+      peers:
+        ipv4_address: 172.29.30.13
+    volumes: [data3:/data]
+networks:
+  clients: {}
+  peers:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.30.0/24
+volumes:
+  data1: {}
+  data2: {}
+  data3: {}
