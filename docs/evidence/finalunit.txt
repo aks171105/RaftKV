@@ -1,0 +1,48 @@
+Internal ctest changing into directory: /build
+Test project /build
+      Start  1: API.Stub
+ 1/21 Test  #1: API.Stub ...........................   Passed    0.03 sec
+      Start  2: Cache.Boundaries
+ 2/21 Test  #2: Cache.Boundaries ...................   Passed    0.02 sec
+      Start  3: Cache.Recency
+ 3/21 Test  #3: Cache.Recency ......................   Passed    0.01 sec
+      Start  4: Cache.Concurrent
+ 4/21 Test  #4: Cache.Concurrent ...................   Passed    0.02 sec
+      Start  5: State.Ordered
+ 5/21 Test  #5: State.Ordered ......................   Passed    0.01 sec
+      Start  6: State.MissThenFill
+ 6/21 Test  #6: State.MissThenFill .................   Passed    0.01 sec
+      Start  7: Disk.Recovery
+ 7/21 Test  #7: Disk.Recovery ......................   Passed    0.03 sec
+      Start  8: Disk.TornTail
+ 8/21 Test  #8: Disk.TornTail ......................   Passed    0.03 sec
+      Start  9: Disk.Length
+ 9/21 Test  #9: Disk.Length ........................   Passed    0.03 sec
+      Start 10: Disk.Checksum
+10/21 Test #10: Disk.Checksum ......................   Passed    0.03 sec
+      Start 11: Disk.Identity
+11/21 Test #11: Disk.Identity ......................   Passed    0.03 sec
+      Start 12: Disk.InvalidCommit
+12/21 Test #12: Disk.InvalidCommit .................   Passed    0.05 sec
+      Start 13: Disk.Vote
+13/21 Test #13: Disk.Vote ..........................   Passed    0.05 sec
+      Start 14: Disk.Split
+14/21 Test #14: Disk.Split .........................   Passed    0.04 sec
+      Start 15: Disk.Conflict
+15/21 Test #15: Disk.Conflict ......................   Passed    0.05 sec
+      Start 16: Disk.CurrentTerm
+16/21 Test #16: Disk.CurrentTerm ...................   Passed    0.04 sec
+      Start 17: Disk.KillBetweenPersistenceSteps
+17/21 Test #17: Disk.KillBetweenPersistenceSteps ...   Passed    0.04 sec
+      Start 18: Disk.BacktrackAndBatch
+18/21 Test #18: Disk.BacktrackAndBatch .............   Passed    0.04 sec
+      Start 19: Disk.LogFreshness
+19/21 Test #19: Disk.LogFreshness ..................   Passed    0.03 sec
+      Start 20: Config.Reject
+20/21 Test #20: Config.Reject ......................   Passed    0.01 sec
+      Start 21: Input.Limits
+21/21 Test #21: Input.Limits .......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 21
+
+Total Test time (real) =   0.71 sec

@@ -2,3 +2,10 @@
 build*
 benchmarks/raw
 docs
+*.log
+scripts
+.github
+*.md
+*.yaml
+.env
+reports

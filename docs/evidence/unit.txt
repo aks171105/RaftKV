@@ -1,0 +1,40 @@
+Internal ctest changing into directory: /build
+Test project /build
+      Start  1: API.Stub
+ 1/17 Test  #1: API.Stub .........................   Passed    0.02 sec
+      Start  2: Cache.Boundaries
+ 2/17 Test  #2: Cache.Boundaries .................   Passed    0.01 sec
+      Start  3: Cache.Recency
+ 3/17 Test  #3: Cache.Recency ....................   Passed    0.01 sec
+      Start  4: Cache.Concurrent
+ 4/17 Test  #4: Cache.Concurrent .................   Passed    0.01 sec
+      Start  5: State.Ordered
+ 5/17 Test  #5: State.Ordered ....................   Passed    0.01 sec
+      Start  6: Disk.Recovery
+ 6/17 Test  #6: Disk.Recovery ....................   Passed    0.03 sec
+      Start  7: Disk.TornTail
+ 7/17 Test  #7: Disk.TornTail ....................   Passed    0.04 sec
+      Start  8: Disk.Length
+ 8/17 Test  #8: Disk.Length ......................   Passed    0.03 sec
+      Start  9: Disk.Checksum
+ 9/17 Test  #9: Disk.Checksum ....................   Passed    0.04 sec
+      Start 10: Disk.Identity
+10/17 Test #10: Disk.Identity ....................   Passed    0.04 sec
+      Start 11: Disk.InvalidCommit
+11/17 Test #11: Disk.InvalidCommit ...............   Passed    0.04 sec
+      Start 12: Disk.Vote
+12/17 Test #12: Disk.Vote ........................   Passed    0.04 sec
+      Start 13: Disk.Split
+13/17 Test #13: Disk.Split .......................   Passed    0.04 sec
+      Start 14: Disk.Conflict
+14/17 Test #14: Disk.Conflict ....................   Passed    0.05 sec
+      Start 15: Disk.CurrentTerm
+15/17 Test #15: Disk.CurrentTerm .................   Passed    0.05 sec
+      Start 16: Config.Reject
+16/17 Test #16: Config.Reject ....................   Passed    0.01 sec
+      Start 17: Input.Limits
+17/17 Test #17: Input.Limits .....................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 17
+
+Total Test time (real) =   0.54 sec

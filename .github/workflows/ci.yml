@@ -1,0 +1,31 @@
+name: Local Raft cluster
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir reports
+          docker build --target test -t raftkv-test .
+          docker run --rm raftkv-test sh -c 'clang-format --dry-run --Werror src/* tests/*'
+          docker run --rm -v "$PWD/reports:/reports" raftkv-test ctest --test-dir /build --output-on-failure --output-junit /reports/unit.xml
+      - run: |
+          docker compose -p raftkvtest up -d --build --wait
+          python3 -u scripts/fault_test.py | tee reports/fault.txt
+        shell: bash
+      - if: always()
+        run: |
+          docker compose -p raftkvtest logs --tail 500 > reports/cluster.txt
+          docker compose -p raftkvtest down
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: raftkv-tests
+          path: reports
+          retention-days: 3

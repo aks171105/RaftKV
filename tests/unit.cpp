@@ -242,3 +242,86 @@ TEST(Input, Limits) {
   EXPECT_FALSE(valid(entry(1, 1, "put", string(65537, 'a')).cmd()));
   EXPECT_FALSE(valid(Command{}));
 }
+#include <sys/wait.h>
+
+TEST_F(Disk, KillBetweenPersistenceSteps) {
+  seed();
+  int ready[2];
+  ASSERT_EQ(pipe(ready), 0);
+  pid_t pid = fork();
+  ASSERT_GE(pid, 0);
+  if (pid == 0) {
+    close(ready[0]);
+    Wal w(path, "test#1", 3);
+    w.term = 2;
+    w.vote = 3;
+    w.save();
+    w.log.push_back(entry(3, 2, "put", "uncommitted"));
+    w.save(3);
+    if (write(ready[1], "x", 1) != 1)
+      _exit(2);
+    for (;;)
+      pause();
+  }
+  close(ready[1]);
+  char marker;
+  auto bytes = read(ready[0], &marker, 1);
+  close(ready[0]);
+  EXPECT_EQ(kill(pid, SIGKILL), 0);
+  int status = 0;
+  ASSERT_EQ(waitpid(pid, &status, 0), pid);
+  ASSERT_EQ(bytes, 1);
+  ASSERT_TRUE(WIFSIGNALED(status));
+  EXPECT_EQ(WTERMSIG(status), SIGKILL);
+  Core c(path, "test", 1, 3, 1);
+  EXPECT_EQ(c.w.vote, 3);
+  EXPECT_EQ(c.w.term, 2u);
+  EXPECT_EQ(c.w.last(), 3u);
+  EXPECT_EQ(c.applied, 1u);
+  EXPECT_EQ(c.state.apply(entry(4, 2, "get")).value(), "");
+}
+
+TEST_F(Disk, BacktrackAndBatch) {
+  seed();
+  Core c(path, "test", 1, 3, 1);
+  c.campaign();
+  c.response(2, true, c.request(2), ack(2));
+  auto first = c.request(2);
+  EXPECT_EQ(first.prev(), 2u);
+  c.response(2, false, first, ack(2, false));
+  auto retry = c.request(2);
+  EXPECT_EQ(retry.prev(), 0u);
+  EXPECT_EQ(retry.entries_size(), 3);
+  c.response(2, false, retry, ack(2));
+  EXPECT_EQ(c.applied, 3u);
+  auto heartbeat = c.request(2);
+  EXPECT_EQ(heartbeat.entries_size(), 0);
+  EXPECT_EQ(heartbeat.commit(), 3u);
+  c.response(2, false, first, ack(2, false));
+  EXPECT_EQ(c.next[2], 4u);
+}
+
+TEST_F(Disk, LogFreshness) {
+  seed();
+  Core c(path, "test", 1, 3, 1);
+  auto q = request(2);
+  q.set_prev(99);
+  EXPECT_FALSE(c.vote(q));
+  q.set_prev_term(1);
+  q.set_prev(1);
+  EXPECT_FALSE(c.vote(q));
+  q.set_prev(2);
+  EXPECT_TRUE(c.vote(q));
+}
+
+TEST(State, MissThenFill) {
+  State s(1);
+  s.apply(entry(1, 1, "put", "a"));
+  auto other = entry(2, 1, "put", "b");
+  other.mutable_cmd()->set_key("y");
+  s.apply(other);
+  EXPECT_EQ(s.apply(entry(3, 1, "get")).value(), "a");
+  EXPECT_EQ(s.apply(entry(4, 1, "get")).value(), "a");
+  EXPECT_EQ(s.stats().misses, 1u);
+  EXPECT_EQ(s.stats().hits, 1u);
+}

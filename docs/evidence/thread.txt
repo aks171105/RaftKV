@@ -1,0 +1,28 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12")
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'grpc++'
+--   Found grpc++, version 1.51.1
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.14.0")
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")
+-- Configuring done (19.9s)
+-- Generating done (0.2s)
+-- Build files have been written to: /tmp/b
+[1/12] Generating kv.pb.cc, kv.pb.h, kv.grpc.pb.cc, kv.grpc.pb.h
+[2/12] Building CXX object CMakeFiles/api.dir/kv.pb.cc.o
+[3/12] Building CXX object CMakeFiles/api.dir/kv.grpc.pb.cc.o
+[4/12] Linking CXX static library libapi.a
+[5/12] Building CXX object CMakeFiles/unit.dir/tests/unit.cpp.o
+[6/12] Linking CXX executable unit
+[7/12] Building CXX object CMakeFiles/raftkv_server.dir/src/server.cpp.o
+[8/12] Linking CXX executable raftkv_server
+[9/12] Building CXX object CMakeFiles/raftkv_client.dir/src/client.cpp.o
+[10/12] Linking CXX executable raftkv_client
+[11/12] Building CXX object CMakeFiles/raftkv_bench.dir/src/bench.cpp.o
+[12/12] Linking CXX executable raftkv_bench
+FATAL: ThreadSanitizer: unexpected memory mapping 0x76b7a8472000-0x76b7a8900000

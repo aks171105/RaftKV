@@ -1,0 +1,9 @@
+{"id":1,"role":"LEADER","term":1,"leader":1,"last":1,"commit":1,"applied":1,"digest":2082500092,"hits":0,"misses":0,"evictions":0,"storage":"OK"}
+{"id":2,"role":"FOLLOWER","term":1,"leader":1,"last":1,"commit":1,"applied":1,"digest":2082500092,"hits":0,"misses":0,"evictions":0,"storage":"OK"}
+{"id":3,"role":"FOLLOWER","term":1,"leader":1,"last":1,"commit":1,"applied":1,"digest":2082500092,"hits":0,"misses":0,"evictions":0,"storage":"OK"}
+SUCCESS leader=1 index=2 value=
+SUCCESS leader=1 index=3 value=example_value
+SUCCESS leader=1 index=4 value=
+{"id":1,"role":"LEADER","term":1,"leader":1,"last":4,"commit":4,"applied":4,"digest":1397846543,"hits":1,"misses":0,"evictions":0,"storage":"OK"}
+{"id":2,"role":"FOLLOWER","term":1,"leader":1,"last":4,"commit":4,"applied":4,"digest":1397846543,"hits":1,"misses":0,"evictions":0,"storage":"OK"}
+{"id":3,"role":"FOLLOWER","term":1,"leader":1,"last":4,"commit":4,"applied":4,"digest":1397846543,"hits":1,"misses":0,"evictions":0,"storage":"OK"}

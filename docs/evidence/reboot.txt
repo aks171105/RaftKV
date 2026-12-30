@@ -1,0 +1,4 @@
+before {'id': 3, 'role': 'LEADER', 'term': 19, 'leader': 3, 'last': 35453, 'commit': 35453, 'applied': 35453, 'digest': 2869071329, 'hits': 13804, 'misses': 6006, 'evictions': 14001, 'storage': 'OK'}
+synced {'id': 3, 'role': 'LEADER', 'term': 19, 'leader': 3, 'last': 35454, 'commit': 35454, 'applied': 35454, 'digest': 3655740702, 'hits': 13804, 'misses': 6006, 'evictions': 14002, 'storage': 'OK'}
+after {'id': 1, 'role': 'LEADER', 'term': 21, 'leader': 1, 'last': 35455, 'commit': 35455, 'applied': 35455, 'digest': 1394854004, 'hits': 13804, 'misses': 6006, 'evictions': 14002, 'storage': 'OK'}
+PASS {'id': 1, 'role': 'LEADER', 'term': 21, 'leader': 1, 'last': 35457, 'commit': 35457, 'applied': 35457, 'digest': 38736114, 'hits': 13806, 'misses': 6006, 'evictions': 14002, 'storage': 'OK'}

@@ -1,0 +1,281 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Protobuf: /usr/lib/x86_64-linux-gnu/libprotobuf.so (found version "3.21.12")
+-- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+-- Checking for module 'grpc++'
+--   Found grpc++, version 1.51.1
+-- Found GTest: /usr/lib/x86_64-linux-gnu/cmake/GTest/GTestConfig.cmake (found version "1.14.0")
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")
+-- Configuring done (17.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/b
+[1/6] Generating kv.pb.cc, kv.pb.h, kv.grpc.pb.cc, kv.grpc.pb.h
+[2/6] Building CXX object CMakeFiles/api.dir/kv.pb.cc.o
+[3/6] Building CXX object CMakeFiles/api.dir/kv.grpc.pb.cc.o
+[4/6] Linking CXX static library libapi.a
+[5/6] Building CXX object CMakeFiles/unit.dir/tests/unit.cpp.o
+[6/6] Linking CXX executable unit
+Attempt 1
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 21 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from API
+[ RUN      ] API.Stub
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Read of size 8 at 0x7bfbe6c0f480 by main thread:
+    #0 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 (libtsan.so.2+0x8bbd0) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:96 (libtsan.so.2+0x8bbd0)
+    #2 absl::debian3::synchronization_internal::GraphCycles::GetId(void*) <null> (libabsl_graphcycles_internal.so.20220623+0x31d9) (BuildId: 1dae8c73ec771753731fe7dfaa32cc0fed4e69df)
+    #3 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Previous write of size 8 at 0x7bfbe6c0f480 by thread T3:
+    #0 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 (libtsan.so.2+0x8bbd0) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:96 (libtsan.so.2+0x8bbd0)
+    #2 absl::debian3::synchronization_internal::GraphCycles::GetId(void*) <null> (libabsl_graphcycles_internal.so.20220623+0x31d9) (BuildId: 1dae8c73ec771753731fe7dfaa32cc0fed4e69df)
+
+  Thread T3 'grpc_global_tim' (tid=104, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 in memmove
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Read of size 8 at 0x72b0000000a0 by thread T4:
+    #0 epoll_wait ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1962 (libtsan.so.2+0x5a47b) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::Epoll1Poller::DoEpollWait(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) <null> (libgrpc.so.29+0x2df1c5) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+
+  Previous write of size 8 at 0x72b0000000a0 by main thread:
+    #0 epoll_create1 ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1940 (libtsan.so.2+0x556a8) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::Epoll1Poller::Epoll1Poller(grpc_event_engine::posix_engine::Scheduler*) <null> (libgrpc.so.29+0x2d9d4a) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Location is file descriptor 5 created by main thread at:
+    #0 epoll_create1 ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1940 (libtsan.so.2+0x556a8) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::Epoll1Poller::Epoll1Poller(grpc_event_engine::posix_engine::Scheduler*) <null> (libgrpc.so.29+0x2d9d4a) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Thread T4 'event_engine' (tid=105, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race (/lib/x86_64-linux-gnu/libgrpc.so.29+0x2df1c5) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b) in grpc_event_engine::posix_engine::Epoll1Poller::DoEpollWait(std::chrono::duration<long, std::ratio<1l, 1000000000l> >)
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Write of size 8 at 0x7bfbe5716b40 by main thread:
+    #0 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 (libtsan.so.2+0x8bbd0) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:96 (libtsan.so.2+0x8bbd0)
+    #2 absl::debian3::synchronization_internal::GraphCycles::GetId(void*) <null> (libabsl_graphcycles_internal.so.20220623+0x31d9) (BuildId: 1dae8c73ec771753731fe7dfaa32cc0fed4e69df)
+    #3 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Previous write of size 8 at 0x7bfbe5716b40 by thread T16:
+    #0 mmap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:7479 (libtsan.so.2+0x7dd88) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_malloc_internal.so.20220623+0x1c04) (BuildId: 46d50e3467964be19dede6a58a91d840bd2d970c)
+
+  Thread T16 'timer_manager' (tid=117, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 in memmove
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Write of size 8 at 0x72b0000000c0 by main thread:
+    #0 close ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1818 (libtsan.so.2+0x54741) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::EventFdWakeupFd::~EventFdWakeupFd() <null> (libgrpc.so.29+0x2efb18) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #2 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #3 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_ptr<grpc::ChannelInterface, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/13/bits/shared_ptr_base.h:1524 (unit+0x4261d3) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::shared_ptr<grpc::ChannelInterface>::~shared_ptr() /usr/include/c++/13/bits/shared_ptr.h:175 (unit+0x426203) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x41304d) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Previous read of size 8 at 0x72b0000000c0 by thread T4:
+    #0 eventfd_read ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:6790 (libtsan.so.2+0x7b276) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::EventFdWakeupFd::ConsumeWakeup() <null> (libgrpc.so.29+0x2efc1e) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_base.so.20220623+0x2b5c) (BuildId: 42309166f7e8186855f83f76d2abf7eea5f20588)
+    #2 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #3 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_ptr<grpc::ChannelInterface, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/13/bits/shared_ptr_base.h:1524 (unit+0x4261d3) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::shared_ptr<grpc::ChannelInterface>::~shared_ptr() /usr/include/c++/13/bits/shared_ptr.h:175 (unit+0x426203) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x41304d) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Location is file descriptor 6 created by main thread at:
+    #0 eventfd ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1725 (libtsan.so.2+0x55f8d) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_event_engine::posix_engine::EventFdWakeupFd::Init() <null> (libgrpc.so.29+0x2f22a4) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Thread T4 'event_engine' (tid=105, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race (/lib/x86_64-linux-gnu/libgrpc.so.29+0x2efb18) (BuildId: e1e67da785c1a52e475a0515e9fe1bff0717d22b) in grpc_event_engine::posix_engine::EventFdWakeupFd::~EventFdWakeupFd()
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Write of size 8 at 0x7bfbe5717960 by main thread:
+    #0 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 (libtsan.so.2+0x8bbd0) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:96 (libtsan.so.2+0x8bbd0)
+    #2 absl::debian3::synchronization_internal::GraphCycles::RemoveNode(void*) <null> (libabsl_graphcycles_internal.so.20220623+0x359b) (BuildId: 1dae8c73ec771753731fe7dfaa32cc0fed4e69df)
+    #3 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::__shared_ptr<grpc::ChannelInterface, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/13/bits/shared_ptr_base.h:1524 (unit+0x4261d3) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 std::shared_ptr<grpc::ChannelInterface>::~shared_ptr() /usr/include/c++/13/bits/shared_ptr.h:175 (unit+0x426203) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x41304d) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #8 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Previous write of size 8 at 0x7bfbe5717960 by thread T16:
+    #0 mmap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:7479 (libtsan.so.2+0x7dd88) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_malloc_internal.so.20220623+0x1c04) (BuildId: 46d50e3467964be19dede6a58a91d840bd2d970c)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_base.so.20220623+0x2b5c) (BuildId: 42309166f7e8186855f83f76d2abf7eea5f20588)
+    #2 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #3 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_ptr<grpc::ChannelInterface, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/13/bits/shared_ptr_base.h:1524 (unit+0x4261d3) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::shared_ptr<grpc::ChannelInterface>::~shared_ptr() /usr/include/c++/13/bits/shared_ptr.h:175 (unit+0x426203) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x41304d) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Thread T16 'timer_manager' (tid=117, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 in memmove
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=100)
+  Write of size 8 at 0x7bfbe5717b80 by main thread:
+    #0 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 (libtsan.so.2+0x8bbd0) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 memmove ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:96 (libtsan.so.2+0x8bbd0)
+    #2 absl::debian3::synchronization_internal::GraphCycles::RemoveNode(void*) <null> (libabsl_graphcycles_internal.so.20220623+0x359b) (BuildId: 1dae8c73ec771753731fe7dfaa32cc0fed4e69df)
+    #3 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::__shared_ptr<grpc::ChannelCredentials, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() <null> (unit+0x42616f) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 std::shared_ptr<grpc::ChannelCredentials>::~shared_ptr() <null> (unit+0x42619f) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x413081) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #8 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Previous write of size 8 at 0x7bfbe5717b80 by thread T16:
+    #0 mmap ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:7479 (libtsan.so.2+0x7dd88) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_malloc_internal.so.20220623+0x1c04) (BuildId: 46d50e3467964be19dede6a58a91d840bd2d970c)
+
+  As if synchronized via sleep:
+    #0 nanosleep ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:397 (libtsan.so.2+0x58cc6) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 <null> <null> (libabsl_base.so.20220623+0x2b5c) (BuildId: 42309166f7e8186855f83f76d2abf7eea5f20588)
+    #2 std::_Sp_counted_base<(__gnu_cxx::_Lock_policy)2>::_M_release() /usr/include/c++/13/bits/shared_ptr_base.h:361 (unit+0x423108) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #3 std::__shared_count<(__gnu_cxx::_Lock_policy)2>::~__shared_count() /usr/include/c++/13/bits/shared_ptr_base.h:1071 (unit+0x42e57e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #4 std::__shared_ptr<grpc::ChannelInterface, (__gnu_cxx::_Lock_policy)2>::~__shared_ptr() /usr/include/c++/13/bits/shared_ptr_base.h:1524 (unit+0x4261d3) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #5 std::shared_ptr<grpc::ChannelInterface>::~shared_ptr() /usr/include/c++/13/bits/shared_ptr.h:175 (unit+0x426203) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #6 API_Stub_Test::TestBody() /work/tests/unit.cpp:5 (unit+0x41304d) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+    #7 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+  Thread T16 'timer_manager' (tid=117, finished) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 grpc_core::Thread::Thread(char const*, void (*)(void*), void*, bool*, grpc_core::Thread::Options const&) <null> (libgpr.so.29+0xa691) (BuildId: 258c054520b330b2b4107bb22694e972099eba82)
+    #2 void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) <null> (unit+0x4bf31e) (BuildId: c5594aed3bcd4ea607570b8d8aa5620baba66ad8)
+
+SUMMARY: ThreadSanitizer: data race ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:98 in memmove
+==================
+[       OK ] API.Stub (99 ms)
+[----------] 1 test from API (99 ms total)
+
+[----------] 3 tests from Cache
+[ RUN      ] Cache.Boundaries
+[       OK ] Cache.Boundaries (0 ms)
+[ RUN      ] Cache.Recency
+[       OK ] Cache.Recency (0 ms)
+[ RUN      ] Cache.Concurrent
+[       OK ] Cache.Concurrent (61 ms)
+[----------] 3 tests from Cache (62 ms total)
+
+[----------] 2 tests from State
+[ RUN      ] State.Ordered
+[       OK ] State.Ordered (0 ms)
+[ RUN      ] State.MissThenFill
+[       OK ] State.MissThenFill (0 ms)
+[----------] 2 tests from State (0 ms total)
+
+[----------] 13 tests from Disk
+[ RUN      ] Disk.Recovery
+[       OK ] Disk.Recovery (18 ms)
+[ RUN      ] Disk.TornTail
+[       OK ] Disk.TornTail (15 ms)
+[ RUN      ] Disk.Length
+[       OK ] Disk.Length (16 ms)
+[ RUN      ] Disk.Checksum
+[       OK ] Disk.Checksum (17 ms)
+[ RUN      ] Disk.Identity
+[       OK ] Disk.Identity (13 ms)
+[ RUN      ] Disk.InvalidCommit
+[       OK ] Disk.InvalidCommit (23 ms)
+[ RUN      ] Disk.Vote
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=FOLLOWER term=2 commit=0 event=recovery
+[       OK ] Disk.Vote (24 ms)
+[ RUN      ] Disk.Split
+node=1 role=FOLLOWER term=0 commit=0 event=recovery
+node=1 role=CANDIDATE term=1 commit=0 event=election
+node=1 role=CANDIDATE term=2 commit=0 event=election
+node=1 role=LEADER term=2 commit=0 event=elected
+node=1 role=FOLLOWER term=3 commit=0 event=follow
+[       OK ] Disk.Split (18 ms)
+[ RUN      ] Disk.Conflict
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=FOLLOWER term=2 commit=1 event=follow
+node=1 role=FOLLOWER term=2 commit=1 event=conflict
+node=1 role=FOLLOWER term=2 commit=2 event=commit
+node=1 role=FOLLOWER term=2 commit=2 event=recovery
+[       OK ] Disk.Conflict (20 ms)
+[ RUN      ] Disk.CurrentTerm
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=3 event=commit
+node=1 role=FOLLOWER term=3 commit=3 event=follow
+[       OK ] Disk.CurrentTerm (21 ms)
+[ RUN      ] Disk.KillBetweenPersistenceSteps
+node=1 role=FOLLOWER term=2 commit=1 event=recovery
+[       OK ] Disk.KillBetweenPersistenceSteps (29 ms)
+[ RUN      ] Disk.BacktrackAndBatch
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+node=1 role=CANDIDATE term=2 commit=1 event=election
+node=1 role=LEADER term=2 commit=1 event=elected
+node=1 role=LEADER term=2 commit=1 event=backtrack
+node=1 role=LEADER term=2 commit=3 event=commit
+[       OK ] Disk.BacktrackAndBatch (22 ms)
+[ RUN      ] Disk.LogFreshness
+node=1 role=FOLLOWER term=1 commit=1 event=recovery
+[       OK ] Disk.LogFreshness (23 ms)
+[----------] 13 tests from Disk (263 ms total)
+
+[----------] 1 test from Config
+[ RUN      ] Config.Reject
+[       OK ] Config.Reject (0 ms)
+[----------] 1 test from Config (0 ms total)
+
+[----------] 1 test from Input
+[ RUN      ] Input.Limits
+[       OK ] Input.Limits (0 ms)
+[----------] 1 test from Input (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 21 tests from 6 test suites ran. (427 ms total)
+[  PASSED  ] 21 tests.
+ThreadSanitizer: reported 6 warnings
